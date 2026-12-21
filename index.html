@@ -302,6 +302,27 @@ body>header .head{grid-template-columns:1fr auto;grid-template-areas:'menu langs
 .contact-grid .contact-item:hover,.contact-grid .contact-item:focus-visible{background:#f4f5fe}
 @media(max-width:350px){.contact-grid .contact-item{gap:5px}.contact-grid .contact-icon{flex-basis:14px;width:14px}}
 </style>
+<script id="theme-preview-switch">if(new URLSearchParams(location.search).get("tema")==="oscuro")document.documentElement.dataset.themePreview="indigo";</script>
+<style id="theme-preview-indigo">
+html[data-theme-preview="indigo"]{
+  color-scheme:dark;--text:#f4f3ff;--muted:#c0c6e1;--gold:#aeb9ff;--light-gold:#9c9bff;--line:#444d77;--ink:#131936;--surface:#202750;--raised:#293164
+}
+html[data-theme-preview="indigo"] body{background:radial-gradient(ellipse at 86% 4%,#323376 0,transparent 58%),linear-gradient(145deg,#141b3f,#101731 62%,#1d2149);background-attachment:fixed}
+html[data-theme-preview="indigo"] :is(main,section,footer,article){background:transparent}
+html[data-theme-preview="indigo"] body>header{background:#151b3a;box-shadow:none}
+html[data-theme-preview="indigo"] :is(button,input,select,dialog,.modalbar,.diploma,.tool-group,.home-shortcut){background-color:var(--surface);color:var(--text);border-color:var(--line)}
+html[data-theme-preview="indigo"] :is(#diplomas,.mark-grid,.tool-grid) .diploma img{background:transparent}
+html[data-theme-preview="indigo"] dialog::backdrop{background:#080b20;opacity:.88}
+html[data-theme-preview="indigo"] .timeline li:before{background:var(--ink)}
+html[data-theme-preview="indigo"] #portal-nav a[aria-current=page]{background:#343e77;color:#f5f4ff}
+html[data-theme-preview="indigo"] :is(#portal-nav a,.portal-back,#cases summary):focus-visible{outline-color:var(--light-gold)}
+html[data-theme-preview="indigo"] :is(.portal-back,#cases summary,.contact-value){color:var(--gold)}
+html[data-theme-preview="indigo"] #cases .project-detail{border-color:var(--line)}
+html[data-theme-preview="indigo"] :is(.home-shortcut,.contact-grid .contact-item):is(:hover,:focus-visible){background:var(--raised);border-color:var(--light-gold)}
+html[data-theme-preview="indigo"] .home-shortcut-icon{background:#343e77;color:#dce1ff}
+html[data-theme-preview="indigo"] .role-logo-tile img{filter:drop-shadow(0 0 1px #b2b9f3)}
+html[data-theme-preview="indigo"] ::selection{background:#aeb9ff;color:#101731}
+</style>
 </head>
 <body>
 <header><div class="wrap head">
