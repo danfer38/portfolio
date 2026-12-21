@@ -219,7 +219,7 @@ body>header .head{grid-template-columns:1fr auto;grid-template-areas:'menu langs
 #trayectoria .timeline>li .role-meta .micro{margin:0}
 #trayectoria .role-meta .role-logo-tile{margin-left:auto}
 </style>
-<style>#trayectoria .role-meta .role-logo-noesis{width:60px;flex-basis:60px}#trayectoria .role-meta .role-logo-optimissa{width:78px;flex-basis:78px}</style>
+<style>#trayectoria .role-meta .role-logo-noesis{width:60px;flex-basis:60px}#trayectoria .role-meta .role-logo-optimissa{width:94px;flex-basis:94px}#trayectoria .role-meta .role-logo-prosegur{width:88px;flex-basis:88px}</style>
 </head>
 <body>
 <header><div class="wrap head">
@@ -471,7 +471,7 @@ function render(){
   if(logo){
    const tile=make('span','role-logo-tile'),img=make('img','employer-logo');
    img.alt=company;img.src=logo;img.loading='lazy';
-   if(keys[i]==='noesis'||keys[i]==='optimissa')tile.classList.add('role-logo-'+keys[i]);
+   if(['noesis','optimissa','prosegur'].includes(keys[i]))tile.classList.add('role-logo-'+keys[i]);
    // Spanish Army emblem by Heralder: https://commons.wikimedia.org/wiki/File:Emblem_of_the_Spanish_Army.svg ; CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ . Re-encoded to WebP and resized, same licence.
    if(keys[i]==='ejercito')img.title='Emblem of the Spanish Army by Heralder, CC BY-SA 3.0';
    tile.append(img);meta.append(tile);
