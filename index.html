@@ -435,7 +435,6 @@ function diploma(item,t){
  const i=make('img');i.src=item.thumb||item.src;i.alt='';i.draggable=false;
  if(item.width)i.width=item.width;if(item.height)i.height=item.height;i.decoding='async';if(item.compact)i.loading='lazy';
  const caption=make('span','label',item.title);
- caption.append(make('small','',item.issuer+' · '+item.year));
  b.append(i,caption);
  b.addEventListener('click',()=>{
   showCertificate(item);
