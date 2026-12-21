@@ -213,6 +213,12 @@ body>header .head{grid-template-columns:1fr auto;grid-template-areas:'menu langs
 #trayectoria .cv-detail-body{margin-top:.45rem}
 @media(max-width:600px){#trayectoria .timeline>li .micro{margin-bottom:.48rem}#trayectoria .timeline>li{padding-bottom:1rem;margin-bottom:1.15rem}}
 </style>
+<style>
+#trayectoria .timeline>li{display:block}
+#trayectoria .role-meta{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:.35rem;min-height:34px}
+#trayectoria .timeline>li .role-meta .micro{margin:0}
+#trayectoria .role-meta .role-logo-tile{margin-left:auto}
+</style>
 </head>
 <body>
 <header><div class="wrap head">
@@ -456,6 +462,8 @@ function render(){
  byId('timeline').replaceChildren(...roleBounds.map(([start,end],i)=>{
   const [role,company,rolePeriod]=parts[start].split(' | ');
   const li=make('li');li.id=keys[i];
+  const meta=make('div','role-meta');
+  meta.append(make('span','micro',i===0?t.currentRolePeriod:rolePeriod));
   const info=make('div');
   const heading=make('div','role-heading');
   const logo=(window.DANFER_EMPLOYER_LOGOS||{})[keys[i]];
@@ -465,12 +473,12 @@ function render(){
    if(keys[i]==='noesis')img.classList.add('logo-noesis');
    // Spanish Army emblem by Heralder: https://commons.wikimedia.org/wiki/File:Emblem_of_the_Spanish_Army.svg ; CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ . Re-encoded to WebP and resized, same licence.
    if(keys[i]==='ejercito')img.title='Emblem of the Spanish Army by Heralder, CC BY-SA 3.0';
-   tile.append(img);heading.append(tile);
+   tile.append(img);meta.append(tile);
   }
   const names=make('div','role-names');names.append(make('h3','',role),make('p','role-company',company));
   heading.append(names);
   info.append(heading,detailRole([start,end],t,parts,sourceLang,i));
-  li.append(make('span','micro',i===0?t.currentRolePeriod:rolePeriod),info);return li;
+  li.append(meta,info);return li;
  }));
  byId('cases').replaceChildren(...t.cases.map(([sector,title,problem,process,tools,result])=>{
   const a=make('article','case'), detail=make('details','project-detail');
