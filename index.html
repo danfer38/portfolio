@@ -221,6 +221,11 @@ body>header .head{grid-template-columns:1fr auto;grid-template-areas:'menu langs
 </style>
 <style>#trayectoria .role-meta .role-logo-noesis{width:60px;flex-basis:60px}#trayectoria .role-meta .role-logo-optimissa{width:84px;flex-basis:84px}#trayectoria .role-meta .role-logo-prosegur{width:88px;flex-basis:88px}</style>
 <style>#trayectoria .role-countries{display:flex;align-items:center;gap:6px;margin:.35rem 0 .1rem}#trayectoria .role-country-flag{display:block;width:19px;height:14px;border-radius:2px;object-fit:cover}</style>
+<style>
+#trayectoria .role-heading{align-items:flex-start;justify-content:space-between}
+#trayectoria .role-heading .role-names{min-width:0}
+#trayectoria .role-heading .role-countries{flex:none;justify-content:flex-end;margin:.19rem 0 0 auto}
+</style>
 </head>
 <body>
 <header><div class="wrap head">
@@ -512,9 +517,8 @@ function render(){
    flag.alt=countryLabels[lang][code];flag.title=flag.alt;flag.src=countryFlags[code];
    locations.append(flag);
   }
-  names.append(locations);
   if(!logo||keys[i]==='ejercito')names.append(make('p','role-company',company));
-  heading.append(names);
+  heading.append(names,locations);
   info.append(heading,detailRole([start,end],t,parts,sourceLang,i));
   li.append(meta,info);return li;
  }));
