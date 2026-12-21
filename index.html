@@ -150,7 +150,7 @@ body>header{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 2px 8p
  body>header .head{display:grid;grid-template-columns:1fr auto;grid-template-areas:'name langs' 'menu menu';gap:0;min-height:0;padding:7px 0 3px}
  .head .wordmark{grid-area:name}
  .head .langs{grid-area:langs;justify-self:end}
- #portal-nav{grid-area:menu;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:100%;margin:1px 0;padding:2px 0}
+ #portal-nav{grid-area:menu;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;width:100%;margin:1px 0;padding:2px 0}
  #portal-nav a{min-height:43px;padding:5px 2px;font-size:clamp(.65rem,2.95vw,.85rem)}
  #portal-main>[data-portal-view]:not(#inicio){padding-top:25px}
 }
@@ -294,7 +294,7 @@ body>header .head{grid-template-columns:1fr auto;grid-template-areas:'menu langs
 <body>
 <header><div class="wrap head">
 
-<nav id="portal-nav" aria-label="Navegación"><a href="#inicio" data-text="portalHome">Inicio</a><a href="#trayectoria" data-text="experience">Trayectoria</a><a href="#proyectos" data-text="projects">Proyectos</a><a href="#formacion" data-text="education">Formación</a><a href="#contacto" data-text="contact">Contacto</a></nav>
+<nav id="portal-nav" aria-label="Navegación"><a href="#inicio" data-text="portalHome">Inicio</a><a href="#trayectoria" data-text="experience">Trayectoria</a><a href="#proyectos" data-text="projects">Proyectos</a><a href="#formacion" data-text="education">Formación</a></nav>
 <div class="langs" aria-label="Language"><button type="button" lang="en" data-lang="en" aria-pressed="true">EN</button><button type="button" lang="pt" data-lang="pt" aria-pressed="false">PT</button><button type="button" lang="es" data-lang="es" aria-pressed="false">ES</button></div>
 </div></header>
 <main class="wrap" id="portal-main"><div id="inicio" data-portal-view>
@@ -326,9 +326,7 @@ body>header .head{grid-template-columns:1fr auto;grid-template-areas:'menu langs
 </section>
 <section id="certificados" data-portal-view hidden><p><a class="portal-back" href="#formacion" data-text="portalBack">‹ Volver a Formación</a></p><div id="catalog" hidden><h3 data-text="certTitle"></h3><div id="catalog-filters"></div><div id="catalog-results"></div></div>
 </section>
-<section id="cv-completo" data-portal-view hidden><p><a class="portal-back" href="#trayectoria" data-text="fullBack">‹ Volver</a></p><h2 data-text="fullTitle"></h2><div id="long-cv-downloads" class="actions"></div><article id="full-cv-text" class="full-cv-text"></article></section><section id="contacto" data-portal-view hidden><h2 data-text="talk">Hablemos</h2>
-<div class="contact-grid" id="contacts"></div>
-</section>
+<section id="cv-completo" data-portal-view hidden><p><a class="portal-back" href="#trayectoria" data-text="fullBack">‹ Volver</a></p><h2 data-text="fullTitle"></h2><div id="long-cv-downloads" class="actions"></div><article id="full-cv-text" class="full-cv-text"></article></section>
 </main>
 
 <dialog id="viewer" aria-labelledby="modalTitle">
@@ -641,16 +639,14 @@ function render(){
   ['https://www.linkedin.com/in/danferpt','linkedin', 'LinkedIn'],
   ['https://www.upwork.com/freelancers/~01b055f631d94e4f6b','upwork', 'Upwork']
  ];
- for(const id of ['home-contacts','contacts']){
-  byId(id).replaceChildren(...professionalContacts.map(([url,iconKind,value])=>{
+ byId('home-contacts').replaceChildren(...professionalContacts.map(([url,iconKind,value])=>{
    const a=make('a','contact-item');a.href=url;
    const icon=make('img','contact-icon contact-icon--'+iconKind);
    icon.alt='';icon.setAttribute('aria-hidden','true');
    if(iconKind==='flag'){icon.src=countryFlags.pt;icon.title=countryLabels[lang].pt;}
    else icon.src=contactSymbols[iconKind];
    a.append(icon,make('span','contact-value',value));return a;
-  }));
- }
+ }));
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{
  const groups=['timeline','cases','personal-cases'];
@@ -667,6 +663,7 @@ const portalViews=[...document.querySelectorAll('[data-portal-view]')];
 const knownViews=new Set(portalViews.map(x=>x.id));
 history.scrollRestoration='manual';
 function portalId(raw){
+ if(raw==='contacto'||raw==='home-talk')return 'inicio';
  if(knownViews.has(raw))return raw;
  if(keys.includes(raw))return 'trayectoria';
  if(raw==='alcance')return 'inicio';
@@ -694,7 +691,7 @@ function showPortal(raw,{push=false,focus=false,detail=false}={}){
    else a.removeAttribute('aria-current');
  }
  window.scrollTo({top:0,behavior:'instant'});
- const page=byId(id), selected=detail&&raw!==id?byId(raw):null;
+ const page=byId(id), selected=detail&&raw!==id?byId(raw==='contacto'?'home-talk':raw):null;
  if(selected&&page.contains(selected)){
    selected.scrollIntoView({block:'start',behavior:'instant'});
    if(focus){selected.tabIndex=-1;selected.focus({preventScroll:true});}
@@ -707,7 +704,7 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
  if(!a||e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
  const raw=a.getAttribute('href').slice(1);
- if(!knownViews.has(raw)&&!keys.includes(raw)&&!groups.includes(raw)&&!['alcance','diplomas','catalog','accenture-training'].includes(raw))return;
+ if(!knownViews.has(raw)&&!keys.includes(raw)&&!groups.includes(raw)&&!['alcance','diplomas','catalog','accenture-training','contacto','home-talk'].includes(raw))return;
  e.preventDefault();showPortal(raw,{push:true,focus:e.detail===0,detail:true});
 });
 addEventListener('popstate',()=>showPortal(portalTarget(),{detail:true}));
