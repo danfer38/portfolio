@@ -197,6 +197,22 @@ body>header .head{grid-template-columns:1fr auto;grid-template-areas:'menu langs
 .role-logo-tile img{display:block;width:100%;height:100%;max-height:38px;object-fit:contain}
 @media(max-width:680px){.home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.home-shortcut{min-height:55px;padding:6px 8px;gap:8px}}
 </style>
+<style>
+/* Experience only: separate the role identity from its detail control. */
+#trayectoria .timeline>li{padding-bottom:1.55rem;margin-bottom:1.25rem;border-bottom:1px solid var(--line)}
+#trayectoria .timeline>li:last-child{padding-bottom:.35rem;margin-bottom:0;border-bottom:0}
+#trayectoria .role-heading{margin-bottom:.5rem}
+#trayectoria .cv-detail{margin:0}
+#trayectoria .role-toggle{display:inline-flex;align-items:center;gap:.65rem;min-height:44px;padding:0 .2rem;list-style:none;color:var(--gold);font-size:.92rem;font-weight:700;cursor:pointer}
+#trayectoria .role-toggle::-webkit-details-marker{display:none}
+#trayectoria .role-toggle::marker{content:""}
+#trayectoria .role-toggle-label{text-decoration:underline;text-underline-offset:.2em}
+#trayectoria .role-chevron{height:.46rem;width:.46rem;margin-left:.1rem;margin-top:-.23rem;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#trayectoria .cv-detail[open]>.role-toggle .role-chevron{margin-top:.2rem;transform:rotate(225deg)}
+#trayectoria .role-toggle:hover .role-toggle-label{text-decoration-thickness:2px}
+#trayectoria .cv-detail-body{margin-top:.45rem}
+@media(max-width:600px){#trayectoria .timeline>li .micro{margin-bottom:.48rem}#trayectoria .timeline>li{padding-bottom:1rem;margin-bottom:1.15rem}}
+</style>
 </head>
 <body>
 <header><div class="wrap head">
@@ -404,7 +420,10 @@ const roleBounds=[[5,9],[9,13],[13,17],[17,23],[23,29],[29,35],[48,50],[50,52],[
 const longHeading=new Set([4,35,42,47,54,66]);
 function detailRole([start,end],t,parts,sourceLang,idx){
  const detail=make('details','cv-detail');
- detail.append(make('summary','',t.roleFull));
+ const toggle=make('summary','role-toggle');
+ const arrow=make('span','role-chevron');arrow.setAttribute('aria-hidden','true');
+ toggle.append(make('span','role-toggle-label',t.roleFull),arrow);
+ detail.append(toggle);
  const body=make('div','cv-detail-body');body.lang=sourceLang;
  const roleBody=parts.slice(start+1,end);
  const stack=roleBody.at(-1)?.match(/^(?:Entorno técnico|Technology environment|Technical environment|Ambiente técnico|Contexto técnico):\s*(.+)$/is);
