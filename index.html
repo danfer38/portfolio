@@ -219,7 +219,8 @@ body>header .head{grid-template-columns:1fr auto;grid-template-areas:'menu langs
 #trayectoria .timeline>li .role-meta .micro{margin:0}
 #trayectoria .role-meta .role-logo-tile{margin-left:auto}
 </style>
-<style>#trayectoria .role-meta .role-logo-noesis{width:60px;flex-basis:60px}#trayectoria .role-meta .role-logo-optimissa{width:94px;flex-basis:94px}#trayectoria .role-meta .role-logo-prosegur{width:88px;flex-basis:88px}</style>
+<style>#trayectoria .role-meta .role-logo-noesis{width:60px;flex-basis:60px}#trayectoria .role-meta .role-logo-optimissa{width:84px;flex-basis:84px}#trayectoria .role-meta .role-logo-prosegur{width:88px;flex-basis:88px}</style>
+<style>#trayectoria .role-countries{display:flex;align-items:center;gap:6px;margin:.35rem 0 .1rem}#trayectoria .role-country-flag{display:block;width:19px;height:14px;border-radius:2px;object-fit:cover}</style>
 </head>
 <body>
 <header><div class="wrap head">
@@ -425,6 +426,34 @@ byId('cert-more').addEventListener('click',()=>{cap+=24;gallery(copy[lang]);});
 const longCV=read('long-cv-text');
 const roleBounds=[[5,9],[9,13],[13,17],[17,23],[23,29],[29,35],[48,50],[50,52],[52,54]];
 const longHeading=new Set([4,35,42,47,54,66]);
+// Flags sourced from https://github.com/lipis/flag-icons and rasterised for this page.
+/*
+The MIT License (MIT)
+
+Copyright (c) 2013 Panayiotis Lipiridis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+const roleCountries={"planck":["pt"],"homeserve":["es","pt"],"timestamp":["pt"],"optimissa":["es","pt"],"noesis":["es","pt"],"accenture":["es","pt"],"vodafone":["es"],"prosegur":["es"],"ejercito":["es"]};
+const countryFlags={"es":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAAtCAYAAADydghMAAAACXBIWXMAAAFiAAABYgFfJ9BTAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAA9pJREFUaIHtmk1MHGUYx3/vfDCzn+wWWEBA6AqSFCq2tQcam5QejDHEtMrFr2iT6kGvpidvPelR0xg92ltPGk9N6scmKkajqA0ipC0f0rJ0O1t2YT9mZmfGA956cBd22brs7/y+7/x/ed7M80wy4kpHj8c+Qqp3gL2mKdzoNIUbnaZwo9MUbnT2nbBYvKTtq9FSOXDIrHeGPWXfXemqCXue4K+NWLWOqxnKrnZLPhAalutiC4Wk1UtcmEgSKB7g5cArVSdpldhxhR3Riuk4ZLIqmRsFjK+KDATyGAmLTEqlkMtSJAhCrWbeXbPjClu2wu8XQxRXFfQnQ1iLMv70GpvXQuijHvnvuzj4do74KR0cu5qZd8WOhTXZoPWUD3dGBqWEb0TCc0v4j2p4nkl4wsPXXXioZAFE5hvK7sObKyrLywrRoEvPke129vdtmdVSiFbLwjNK5GIBIv4iHapFtM0BYPVXDc+BvuP1b4EVVVh5xCbY6qDrHoV1mblPW0EC1fPI5n1EzjxNbPA0smKSx8aWisSKF2HYBtfDpf59sKLnK0oQtf0ddH0IpyCRvq5hdpbgiEluSQXaUNdH0H8ZRl55nGLpKQB84WfRIlN1l4UKhYUIkNdfx1XiILZ3+yYtWk44SFEXBCimRyjl4Pg7cTUBgNUygalN1iJ/xZR9pd2S4NaXLqnF86SdFFopBMBSchAl5KJkDYy5O8jHNdScQ2A1x/1O+PmDKK72MQSCKCM63ePFmsmUQ0UVtpIKHRc+4tEX4wy8sIUccQgam2QXAkwPHOa9wkl++OQyG8Mhtvr9CAlGz2XpeuMlIqfPUkjubs6pBmUnkBSPofMuc9M/kv16nYOvhvGPBfDmQTHvcq19jJ6hDAtX1zh0+V2EB7IapH1cIvlZgujUM8TPbtXSpTyPsld6MPu+wN3KMXRhAEdoeNo98N3DF00zfjtBd2KeE9FprNQcdmGW/PISwQGb7rcm2PzuOjevBGuoUh7lCwuIn5MJPT+J1PLgtsPD65zRF4koLtm4hpuWobS9To2Fib05Scex/1kfDvRukrOvIpw7KNqDHwUiqCFkl8hKES8EFLaPV+0ZJBEm/Fj9p66KXlo3MjGM5IfcMvJEondR9F6E+PcgXxt9Uy/jGC24psDNSrQfa8MotrFmfMt66gvW8p21cKiIikbLz1dfI2PHEKLEK/2XcB2JldlRTLef1MhzqLKOupEl8EeCA30LdA3+xnz2KD/dPwmu4InoDGORRC19/pOKhBuBh2Ha21OU9J9avTPsKaL5B0CD0xRudJrCjU5TuNFpCjc6+074Hy1nV2g8cqZ4AAAAAElFTkSuQmCC","pt":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAAtCAYAAADydghMAAAACXBIWXMAAAFiAAABYgFfJ9BTAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAABOVJREFUaIHt2W1s1VcdwPHPvb29vX28l/bSAn0AbYtuhbUwM4tPiOwhG7g6h9GwmCwsWYzRGUOMS4wm6gvdEn2xbIvOkIVsPu7FNpQ3bOCMSwQXBgyEtdTC2rpR1nJLuW1vub33+qIx26IG2t5C0tzvu/M////5nW/O+Z/8zjkBD8pZQHJPLWTrsyd4vTtwrSkIL3YKwoudgvBipyC82CkIL3ZCC9FoXYRPNtAe5+911Bwn/irR4YWINjsC+dw8bGvm82tYs5yhSUJpokmqikhHCZ6i5EVa9uQr4uzJy5RuKOPprXzrc5w6xxef4a7dvDpA7AAfvZP67QR6SH+HN37Jpdp8RJ498x7htmoe6+LC27fbfzokEiJeTig3M9KNoxR3U54mkMAkI3ekhWtfsuwhqnvzZHKVzEv4pig/3ky4hNW71jlXccTa56kcmqk/cS+5Itb+YaY8toJ/dLEsud7I9tclJ+h4kNhIPlSujnlN6ae/wvo2QkWkliUlb2Ri5Xv1iXYu3vReeXIVY6uZWpqU+wsl1fz1sfn0YPbMeZXevJzxcRIJPvNxxh9Z7sZdpyU2bpE4sBOsKUoyPi7xfASEf/WEO370spENy40/0CPQTX07w03E+/MjdCXmLNxRT6aIFQ0cPsLqVJAExUtqVWzaBO773gGZbJnf/WQzSO7ZQ4JAKmj9vQRw8lmG7yb+eF58rsicp/S6Jvb18PBu0lkCAQYbP/hO68qolsaqDzwbbCQXpO8uUmUETxBYP9dezJ45j3CsiFvqmYjz7iXebB40uIE1lwYMHhxUUVZs08dWyGZzDh4/72LysvrYWafup+HcoKoNHNtBKEA6nEejKzAn4XCWSJCB8zx5mONjvBUqFa8hliq18zfHNdRWSE5cNp3JiUcj/vn2Rc9WlAvHKHu3VMMO+tvo+wbZFlJBItl86/03cxKeDhIup7KcR7eQSlP+aFzTkyS/GvPQ19aoiZZITWVksjlV5WHvDE8oeyqm9hFGbqvx+nNky4iMU1pM6BrIMsd/OIuBi5wYZutv+eErTFaVglx3tzs/0eiWtlovHRq0728Dbr4hbuunm+S6u2e+j5cLHqa9i9gRIv0LlNT/D+a8aB15i3WNZHByhDdbKo1FORt8zejeF8HQhUlDiRQY3fuCM6HDkpWkO8s1P8zp7zN9M47lQ+XqmHOm1RplVxe9F6irJJNqUf/EJWc6h7QMlVj1kZ9x9xdmgux5QV/vTj2xKS2H6ow9UKm1vVe8gcOvccP9LOnLp9b/Z16p5d5tRIrZ382Bf7Fxeovt4/utei6l6h0ygQAoyuWM1tN/T0Su/lbhW/9kNM3SpSRH6OjMm88VmZdwcyW7v0xilGyQaBnpvs06fh0Q2/dnoUwGTBcVuXjbZ/VvCwg0vyx1mUwxmQCrvk3T0bz5XJF575Y6lvL4PRw9yy8O8uE4dZFSbeFOndPVKqYCLieGhfsPKU1Mco7xr1PcwtJvUvNGnkyukrwcAHyokp/eTmMte4/x+xP0jvGDT3HfUVb/nOFWzn+Joi6m+lj5XaLXKH9+P3k98djRxpY2musYTBDKUD1JZZDcCrI9FP+R1t0zefT1IK/C/6G5io1NrK1jYz+VJ1nyCjVn8h1p9iyI8PspXIhfZwrCi52C8GKnILzYKQgvdgrCi51/A054iNYHkhiyAAAAAElFTkSuQmCC"};
+const countryLabels={"es":{"es":"España","pt":"Portugal"},"pt":{"es":"Espanha","pt":"Portugal"},"en":{"es":"Spain","pt":"Portugal"}};
 function detailRole([start,end],t,parts,sourceLang,idx){
  const detail=make('details','cv-detail');
  const toggle=make('summary','role-toggle');
@@ -477,6 +506,13 @@ function render(){
    tile.append(img);meta.append(tile);
   }
   const names=make('div','role-names');names.append(make('h3','',role));
+  const locations=make('div','role-countries');
+  for(const code of roleCountries[keys[i]]){
+   const flag=make('img','role-country-flag');
+   flag.alt=countryLabels[lang][code];flag.title=flag.alt;flag.src=countryFlags[code];
+   locations.append(flag);
+  }
+  names.append(locations);
   if(!logo||keys[i]==='ejercito')names.append(make('p','role-company',company));
   heading.append(names);
   info.append(heading,detailRole([start,end],t,parts,sourceLang,i));
