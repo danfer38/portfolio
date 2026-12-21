@@ -394,8 +394,10 @@ function showCertificate(item){
  const full=byId('fullImg');full.src=item.src;full.alt=item.title;
  resetZoom();modal.showModal();
 }
+const degreeRoutes={alta:'diploma-alta-direccion',mba:'diploma-mba',pm:'diploma-project-management',pnl:'diploma-coaching-pnl'};
 function diploma(item,t){
  const b=make('button','diploma');
+ if(degreeRoutes[item.id])b.id=degreeRoutes[item.id];
  b.type='button';b.setAttribute('aria-label',t.expand+' '+item.title);
  const i=make('img');i.src=item.thumb||item.src;i.alt='';i.draggable=false;
  if(item.width)i.width=item.width;if(item.height)i.height=item.height;i.decoding='async';if(item.compact)i.loading='lazy';
@@ -664,6 +666,7 @@ const portalViews=[...document.querySelectorAll('[data-portal-view]')];
 const knownViews=new Set(portalViews.map(x=>x.id));
 history.scrollRestoration='manual';
 function portalId(raw){
+ if(Object.values(degreeRoutes).includes(raw))return 'formacion';
  if(raw==='contacto'||raw==='home-talk')return 'inicio';
  if(knownViews.has(raw))return raw;
  if(keys.includes(raw))return 'trayectoria';
@@ -705,7 +708,7 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
  if(!a||e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
  const raw=a.getAttribute('href').slice(1);
- if(!knownViews.has(raw)&&!keys.includes(raw)&&!groups.includes(raw)&&!['alcance','diplomas','catalog','accenture-training','contacto','home-talk'].includes(raw))return;
+ if(!knownViews.has(raw)&&!keys.includes(raw)&&!groups.includes(raw)&&!['alcance','diplomas','catalog','accenture-training','contacto','home-talk',...Object.values(degreeRoutes)].includes(raw))return;
  e.preventDefault();showPortal(raw,{push:true,focus:e.detail===0,detail:true});
 });
 addEventListener('popstate',()=>showPortal(portalTarget(),{detail:true}));
